@@ -1,0 +1,28 @@
+[package]
+name = "ip-auth-eif"
+version = "0.2.0"
+edition = "2021"
+
+[lib]
+name = "ip_auth_eif"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "ip-auth-server"
+path = "src/main.rs"
+
+[features]
+default = []
+napi-addon = ["dep:napi", "dep:napi-derive"]
+
+[dependencies]
+rocket = { version = "0.5.1", features = ["json"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rand = "0.8.5"
+num-traits = "0.2.19"
+napi = { version = "2.16", features = ["serde-json"], optional = true }
+napi-derive = { version = "2.16", optional = true }
+
+[build-dependencies]
+napi-build = "2.1"
